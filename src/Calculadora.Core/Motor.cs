@@ -4,7 +4,7 @@ namespace Calculadora.Core;
 
 public class Motor
 {
-    private const string Digitos = "12345";
+    private const string Digitos = "0123456789";
     private const string Operadores = "+-";
     private const int MaxDigitos = 12;
 
