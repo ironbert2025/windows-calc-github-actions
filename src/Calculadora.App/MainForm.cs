@@ -6,10 +6,10 @@ public class MainForm : Form
 {
     private static readonly string[][] Teclas =
     [
-        ["7", "8", "9", "C"],
-        ["4", "5", "6", "-"],
-        ["1", "2", "3", "+"],
-        ["",  "0", "",  "="],
+        ["7", "8", "9", "÷"],
+        ["4", "5", "6", "×"],
+        ["1", "2", "3", "-"],
+        ["C", "0", "=", "+"],
     ];
 
     private readonly Motor _motor = new();
