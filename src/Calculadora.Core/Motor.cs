@@ -5,7 +5,7 @@ namespace Calculadora.Core;
 public class Motor
 {
     private const string Digitos = "0123456789";
-    private const string Operadores = "+-";
+    private const string Operadores = "+-×÷";
     private const int MaxDigitos = 12;
 
     private decimal _acumulado;
@@ -23,7 +23,8 @@ public class Motor
         else throw new ArgumentException($"Tecla no soportada: {tecla}");
     }
 
-    private decimal Valor => decimal.Parse(Pantalla, CultureInfo.InvariantCulture);
+    private decimal Valor =>
+        Pantalla == "Error" ? 0 : decimal.Parse(Pantalla, CultureInfo.InvariantCulture);
 
     private void AgregarDigito(char digito)
     {
@@ -43,7 +44,14 @@ public class Motor
     private void Igual()
     {
         if (_operador is null || _esperandoNumero) return;
-        Mostrar(Calcular(_acumulado, _operador.Value, Valor));
+        try
+        {
+            Mostrar(Calcular(_acumulado, _operador.Value, Valor));
+        }
+        catch (ArithmeticException)
+        {
+            Pantalla = "Error";
+        }
         _operador = null;
         _esperandoNumero = true;
     }
@@ -52,11 +60,13 @@ public class Motor
     {
         '+' => a + b,
         '-' => a - b,
+        '×' => a * b,
+        '÷' => Math.Round(a / b, 8),
         _ => throw new InvalidOperationException($"Operador no soportado: {operador}")
     };
 
     private void Mostrar(decimal valor) =>
-        Pantalla = valor.ToString(CultureInfo.InvariantCulture);
+        Pantalla = valor.ToString("0.########", CultureInfo.InvariantCulture);
 
     private void Limpiar()
     {

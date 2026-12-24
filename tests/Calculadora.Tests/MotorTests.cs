@@ -24,11 +24,17 @@ public class MotorTests
     [InlineData("67+89=", "156")]
     [InlineData("10-10=", "0")]
     [InlineData("007", "7")]
+    [InlineData("6×7=", "42")]
+    [InlineData("8÷2=", "4")]
+    [InlineData("1÷3=", "0.33333333")]
+    [InlineData("1÷4×2=", "0.5")]
+    [InlineData("8÷0=", "Error")]
+    [InlineData("8÷0=5+1=", "6")]
     public void Calcula(string teclas, string esperado) =>
         Assert.Equal(esperado, Teclear(teclas));
 
     [Theory]
-    [InlineData('×')]
+    [InlineData('%')]
     public void RechazaTeclasNoSoportadas(char tecla) =>
         Assert.Throws<ArgumentException>(() => new Motor().Presionar(tecla));
 }
