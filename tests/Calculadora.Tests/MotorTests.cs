@@ -21,11 +21,13 @@ public class MotorTests
     [InlineData("2+3=4", "4")]
     [InlineData("2+3=+1=", "6")]
     [InlineData("12C", "0")]
+    [InlineData("67+89=", "156")]
+    [InlineData("10-10=", "0")]
+    [InlineData("007", "7")]
     public void Calcula(string teclas, string esperado) =>
         Assert.Equal(esperado, Teclear(teclas));
 
     [Theory]
-    [InlineData('6')]
     [InlineData('×')]
     public void RechazaTeclasNoSoportadas(char tecla) =>
         Assert.Throws<ArgumentException>(() => new Motor().Presionar(tecla));
