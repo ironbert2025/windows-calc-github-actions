@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restaurar paquetes
+        run: dotnet restore
+
+      - name: Compilar
+        run: dotnet build --configuration Release --no-restore
+
+      - name: Probar
+        run: dotnet test --configuration Release --no-build
+
+      - name: Publicar
+        run: dotnet publish src/Calculadora.App --configuration Release --no-build --output publicado
+
+      - name: Guardar el resultado
+        uses: actions/upload-artifact@v7
+        with:
+          name: calculadora
+          path: publicado
