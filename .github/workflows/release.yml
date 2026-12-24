@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v7
+
+      - name: Instalar .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Probar
+        run: dotnet test --configuration Release
+
+      - name: Publicar para Windows
+        run: >
+          dotnet publish src/Calculadora.App
+          --configuration Release
+          --runtime win-x64
+          --self-contained true
+          --output publicado
+          "-p:Version=$($env:TAG.TrimStart('v'))"
+
+      - name: Crear el zip
+        run: Compress-Archive -Path publicado/* -DestinationPath "Calculadora-$env:TAG.zip"
+
+      - name: Crear el release
+        run: gh release create $env:TAG "Calculadora-$env:TAG.zip" --generate-notes
